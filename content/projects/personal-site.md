@@ -8,7 +8,7 @@ featured: true
 order: 2
 stack: [Python, Markdown, GitHub Actions]
 links:
-  github: https://github.com/meditator1117-cloud/meditator1117-cloud
+  github: https://github.com/meditator1117-cloud/meditator1117-cloud.github.io
 ---
 
 ## 为什么做这个
@@ -61,4 +61,4 @@ tags: [独立开发, 复盘]
 - 一条命令本地预览：`python build.py --serve`
 - 换主题只改 `static/css/site.css` 里的变量
 
-这个站点本身的代码就在 [GitHub 仓库](https://github.com/meditator1117-cloud/meditator1117-cloud) 里。
+这个站点本身的代码就在 [GitHub 仓库](https://github.com/meditator1117-cloud/meditator1117-cloud.github.io) 里。
