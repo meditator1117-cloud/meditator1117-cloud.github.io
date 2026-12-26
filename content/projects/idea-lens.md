@@ -8,8 +8,11 @@ featured: true
 order: 1
 stack: [Python, SQLite, FastAPI, 零第三方依赖]
 links:
-  github: https://github.com/meditator1117-cloud/Idea-Lens
+  blog: https://meditator1117-cloud.github.io/posts/scope-vs-tier/
 ---
+
+> **代码状态：暂未开源。**
+> 这个项目还在打磨中。我会先在这里把设计思路、技术判断和踩过的坑写清楚，等能力边界收敛、代码稳定之后再放出源码。到时候会在这里更新链接。
 
 ## 为什么做这个
 
@@ -63,4 +66,4 @@ def run_gate(project_root, auto_fix=True, exclude_dirs=None):
 
 Python 3.10+，零第三方依赖即可运行。接任何 OpenAI 兼容端点（CodeArts / DeepSeek / 通义 / 本地 Ollama）都能用，也可以完全离线跑 mock 模式。
 
-代码在推进中，欢迎提 issue。
+这个项目的完整设计思路写在 [《范围判定 ≠ 需求分档》](/posts/scope-vs-tier/) 和 [《门禁必须确定性》](/posts/gate-determinism/) 两篇复盘里。源码放出后我会回来更新这个页面。
