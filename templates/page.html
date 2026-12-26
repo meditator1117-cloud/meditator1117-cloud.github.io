@@ -1,0 +1,9 @@
+<article class="article wrap article-narrow">
+  <header class="article-head">
+    <h1>{{ doc.title }}</h1>
+    {% if doc.summary %}<p class="article-summary">{{ doc.summary }}</p>{% endif %}
+  </header>
+  <div class="prose">
+{{ body | safe }}
+  </div>
+</article>

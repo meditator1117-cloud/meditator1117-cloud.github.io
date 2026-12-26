@@ -1,0 +1,54 @@
+<article class="article wrap">
+  <header class="article-head">
+    <p class="article-kicker">
+      <time datetime="{{ post.date_str }}">{{ post.date_str }}</time>
+      <span class="dot">·</span>
+      <span>约 {{ reading_time }} 分钟</span>
+    </p>
+    <h1>{{ post.title }}</h1>
+    {% if post.summary %}<p class="article-summary">{{ post.summary }}</p>{% endif %}
+    {% if post.tags %}
+    <ul class="taglist">
+      {% for t in post.tags %}<li><a class="tag" href="/tags/{{ t }}/">#{{ t }}</a></li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  {% if toc | length > 2 %}
+  <nav class="toc" aria-label="目录">
+    <p class="toc-label">目录</p>
+    <ul>
+      {% for h in toc %}
+      <li class="toc-l{{ h.level }}"><a href="#{{ h.id }}">{{ h.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  <div class="prose">
+{{ body | safe }}
+  </div>
+
+  <footer class="article-foot">
+    <div class="article-share">
+      <p class="footer-label">觉得有用？</p>
+      <p>把文章转发出去，或者 <a href="/rss.xml">订阅 RSS</a>。原创内容首发在这里。</p>
+    </div>
+    {% if prev_post or next_post %}
+    <nav class="post-nav">
+      {% if prev_post %}
+      <a class="post-nav-item prev" href="/posts/{{ prev_post.slug }}/">
+        <span class="post-nav-label">上一篇</span>
+        <span class="post-nav-title">{{ prev_post.title }}</span>
+      </a>
+      {% endif %}
+      {% if next_post %}
+      <a class="post-nav-item next" href="/posts/{{ next_post.slug }}/">
+        <span class="post-nav-label">下一篇</span>
+        <span class="post-nav-title">{{ next_post.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</article>

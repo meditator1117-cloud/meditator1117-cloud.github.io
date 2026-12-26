@@ -1,0 +1,18 @@
+{
+  "name": "Floss",
+  "tagline": "把一句模糊需求，变成一份能开工的工程书",
+  "description": "Floss 的个人站：半导体背景的工程师，写 AI 工具链里的确定性设计，以及半导体产业链的判断与复盘。",
+  "url": "https://meditator1117-cloud.github.io",
+  "lang": "zh-CN",
+  "email": "",
+  "avatar": "",
+  "social": {
+    "github": "https://github.com/meditator1117-cloud",
+    "rss": "https://meditator1117-cloud.github.io/rss.xml"
+  },
+  "featured_projects": 2,
+  "recent_posts": 5,
+  "posts_per_page": 10,
+  "projects_per_page": 12,
+  "copyright": ""
+}

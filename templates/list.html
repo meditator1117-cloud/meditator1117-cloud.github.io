@@ -1,0 +1,73 @@
+<section class="page-head wrap">
+  <h1>{{ heading }}</h1>
+  {% if subheading %}<p class="page-sub">{{ subheading }}</p>{% endif %}
+</section>
+
+<section class="section wrap">
+  {% if items %}
+  {% if item_kind == "project" %}
+  <div class="grid grid-projects">
+    {% for p in items %}
+    <article class="card card-project">
+      <div class="card-body">
+        <div class="card-top">
+          <h3><a href="/projects/{{ p.slug }}/">{{ p.title }}</a></h3>
+          {% if p.status %}<span class="badge">{{ p.status }}</span>{% endif %}
+        </div>
+        <p class="card-summary">{{ p.summary }}</p>
+        {% if p.stack %}
+        <ul class="taglist">
+          {% for s in p.stack %}<li class="tag tag-muted">{{ s }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="card-foot">
+        {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener noreferrer">源码</a>{% endif %}
+        {% if p.links.demo %}<a href="{{ p.links.demo }}" target="_blank" rel="noopener noreferrer">演示</a>{% endif %}
+        <a href="/projects/{{ p.slug }}/">细节 →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <ul class="postlist postlist-lg">
+    {% for p in items %}
+    <li class="postlist-item">
+      <time class="postlist-date" datetime="{{ p.date_str }}">{{ p.date_str }}</time>
+      <div class="postlist-main">
+        {% if p.kind == "project" %}
+        <a class="postlist-title" href="/projects/{{ p.slug }}/">{{ p.title }}</a>
+        <span class="kind-pill">项目</span>
+        {% else %}
+        <a class="postlist-title" href="/posts/{{ p.slug }}/">{{ p.title }}</a>
+        {% endif %}
+        <p class="postlist-summary">{{ p.summary }}</p>
+      </div>
+      {% if p.tags %}<div class="postlist-tags">{% for t in p.tags %}<a class="tag" href="/tags/{{ t }}/">#{{ t }}</a>{% endfor %}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+
+  {% if pagination.total > 1 %}
+  <nav class="pagination" aria-label="分页">
+    {% if pagination.prev %}<a href="{{ pagination.prev }}">← 上一页</a>{% else %}<span class="disabled">← 上一页</span>{% endif %}
+    <span class="pagination-info">第 {{ pagination.current }} / {{ pagination.total }} 页</span>
+    {% if pagination.next %}<a href="{{ pagination.next }}">下一页 →</a>{% else %}<span class="disabled">下一页 →</span>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <p class="empty">这里还没有内容。</p>
+  {% endif %}
+</section>
+
+{% if all_tags %}
+<section class="section wrap">
+  <div class="section-head"><h2>按标签浏览</h2></div>
+  <ul class="taglist taglist-lg">
+    {% for tag, tagged in all_tags %}
+    <li><a class="tag" href="/tags/{{ tag }}/">#{{ tag }} <span class="tag-count">{{ tagged | length }}</span></a></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}

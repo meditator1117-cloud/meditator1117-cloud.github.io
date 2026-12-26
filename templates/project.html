@@ -1,0 +1,50 @@
+<article class="article wrap">
+  <header class="article-head">
+    <p class="article-kicker">
+      <span>项目</span>
+      {% if project.date_str %}<span class="dot">·</span><time datetime="{{ project.date_str }}">{{ project.date_str }}</time>{% endif %}
+      {% if project.status %}<span class="dot">·</span><span class="badge">{{ project.status }}</span>{% endif %}
+    </p>
+    <h1>{{ project.title }}</h1>
+    {% if project.summary %}<p class="article-summary">{{ project.summary }}</p>{% endif %}
+  </header>
+
+  {% if project.links %}
+  <div class="project-links">
+    {% if project.links.demo %}<a class="btn btn-primary" href="{{ project.links.demo }}" target="_blank" rel="noopener noreferrer">在线演示</a>{% endif %}
+    {% if project.links.github %}<a class="btn btn-ghost" href="{{ project.links.github }}" target="_blank" rel="noopener noreferrer">GitHub 源码</a>{% endif %}
+    {% if project.links.blog %}<a class="btn btn-ghost" href="{{ project.links.blog }}" target="_blank" rel="noopener noreferrer">相关复盘</a>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if project.stack %}
+  <div class="project-meta">
+    <p class="footer-label">技术栈</p>
+    <ul class="taglist">
+      {% for s in project.stack %}<li class="tag tag-muted">{{ s }}</li>{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+
+  {% if toc | length > 2 %}
+  <nav class="toc" aria-label="目录">
+    <p class="toc-label">目录</p>
+    <ul>
+      {% for h in toc %}
+      <li class="toc-l{{ h.level }}"><a href="#{{ h.id }}">{{ h.title }}</a></li>
+      {% endfor %}
+    </ul>
+  </nav>
+  {% endif %}
+
+  <div class="prose">
+{{ body | safe }}
+  </div>
+
+  <footer class="article-foot">
+    <div class="article-share">
+      <p class="footer-label">关于这个项目</p>
+      <p>如果你也在做类似的东西，欢迎在 <a href="/about/">关于我</a> 页面找到联系方式。</p>
+    </div>
+  </footer>
+</article>

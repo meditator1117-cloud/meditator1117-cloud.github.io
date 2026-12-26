@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+{% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0d12">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="/rss.xml">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+{{ extra_head | safe }}
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      {% if site.avatar %}<img class="brand-avatar" src="{{ site.avatar }}" alt="{{ site.name }}">{% endif %}
+      <span class="brand-name">{{ site.name }}</span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      {% for item in nav %}
+      <a href="{{ item.url }}"{% if item.key == page %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {% endfor %}
+    </nav>
+    <div class="header-tools">
+      {% if social %}
+      <div class="social-links">
+        {% for s in social %}
+        <a href="{{ s.url }}" title="{{ s.title }}" aria-label="{{ s.title }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换深色/浅色主题">
+        <span class="theme-icon" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{{ content | safe }}
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-col">
+      <p class="footer-name">{{ site.name }}</p>
+      <p class="footer-tagline">{{ site.tagline }}</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label">站点</p>
+      <ul class="footer-list">
+        {% for item in nav %}<li><a href="{{ item.url }}">{{ item.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label">订阅</p>
+      <ul class="footer-list">
+        <li><a href="/rss.xml">RSS</a></li>
+        {% for s in social %}<li><a href="{{ s.url }}" target="_blank" rel="noopener noreferrer">{{ s.title }}</a></li>{% endfor %}
+      </ul>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label">说明</p>
+      <ul class="footer-list">
+        <li><a href="/colophon/">这个站点怎么做的</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© {{ year }} {{ site.name }}{% if site.copyright %} · {{ site.copyright }}{% endif %}</p>
+    <p>用 Markdown 写，用 Python 构建。</p>
+  </div>
+</footer>
+
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+dist/
+drafts/
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+.idea/
+.vscode/
+
+# 独立 git 仓库（GitHub profile README），单独维护，不进本仓库
+github-profile/

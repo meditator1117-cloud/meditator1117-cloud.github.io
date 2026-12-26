@@ -1,0 +1,109 @@
+<section class="hero wrap">
+  <div class="hero-text">
+    <p class="hero-kicker">{{ site.tagline }}</p>
+    <h1 class="hero-title">{{ site.name }}</h1>
+    <p class="hero-desc">{{ site.description }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/projects/">看我做了什么</a>
+      <a class="btn btn-ghost" href="/posts/">读点文章</a>
+      {% if social %}<a class="btn btn-ghost" href="{{ social[0].url }}" target="_blank" rel="noopener noreferrer">在 {{ social[0].title }} 找我</a>{% endif %}
+    </div>
+  </div>
+  <div class="hero-side">
+    <div class="stat-card">
+      <p class="stat-num">{{ projects | length }}</p>
+      <p class="stat-label">公开项目</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-num">{{ posts | length }}</p>
+      <p class="stat-label">已发布文章</p>
+    </div>
+    <div class="stat-card">
+      <p class="stat-num">{{ tags | length }}</p>
+      <p class="stat-label">内容标签</p>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <div class="section-head">
+    <h2>精选项目</h2>
+    <a class="section-more" href="/projects/">全部项目 →</a>
+  </div>
+  {% if featured %}
+  <div class="grid grid-projects">
+    {% for p in featured %}
+    <article class="card card-project">
+      <div class="card-body">
+        <div class="card-top">
+          <h3><a href="/projects/{{ p.slug }}/">{{ p.title }}</a></h3>
+          {% if p.status %}<span class="badge">{{ p.status }}</span>{% endif %}
+        </div>
+        <p class="card-summary">{{ p.summary }}</p>
+        {% if p.stack %}
+        <ul class="taglist">
+          {% for s in p.stack %}<li class="tag tag-muted">{{ s }}</li>{% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+      <div class="card-foot">
+        {% if p.links.github %}<a href="{{ p.links.github }}" target="_blank" rel="noopener noreferrer">源码</a>{% endif %}
+        {% if p.links.demo %}<a href="{{ p.links.demo }}" target="_blank" rel="noopener noreferrer">演示</a>{% endif %}
+        <a href="/projects/{{ p.slug }}/">细节 →</a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">还没有项目。在 <code>content/projects/</code> 里加一个 Markdown 文件就会出现在这里。</p>
+  {% endif %}
+</section>
+
+<section class="section wrap">
+  <div class="section-head">
+    <h2>最近更新</h2>
+    <a class="section-more" href="/posts/">全部文章 →</a>
+  </div>
+  {% if recent %}
+  <ul class="postlist">
+    {% for p in recent %}
+    <li class="postlist-item">
+      <time class="postlist-date" datetime="{{ p.date_str }}">{{ p.date_str }}</time>
+      <div class="postlist-main">
+        <a class="postlist-title" href="/posts/{{ p.slug }}/">{{ p.title }}</a>
+        <p class="postlist-summary">{{ p.summary }}</p>
+      </div>
+      {% if p.tags %}<div class="postlist-tags">{% for t in p.tags %}<a class="tag" href="/tags/{{ t }}/">#{{ t }}</a>{% endfor %}</div>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">还没有文章。在 <code>content/posts/</code> 里加一个 Markdown 文件就会出现在这里。</p>
+  {% endif %}
+</section>
+
+<section class="section wrap">
+  <div class="section-head">
+    <h2>内容标签</h2>
+  </div>
+  {% if tags %}
+  <ul class="taglist taglist-lg">
+    {% for tag, items in tags %}
+    <li><a class="tag" href="/tags/{{ tag }}/">#{{ tag }} <span class="tag-count">{{ items | length }}</span></a></li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="empty">给文章加上 <code>tags</code> 就会自动生成标签页。</p>
+  {% endif %}
+</section>
+
+<section class="section wrap cta">
+  <div class="cta-inner">
+    <h2>保持联系</h2>
+    <p>这个站点是我的内容源——文章首发在这里，再分发到各个平台。RSS 订阅，不用算法。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/rss.xml">订阅 RSS</a>
+      {% if site.email %}<a class="btn btn-ghost" href="mailto:{{ site.email }}">发邮件给我</a>{% endif %}
+    </div>
+  </div>
+</section>
